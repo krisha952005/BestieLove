@@ -1,0 +1,747 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+
+/* =========================
+   MAIN BACKGROUND
+========================= */
+
+body {
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            #ffccd5,
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at bottom right,
+            #ffc2d1,
+            transparent 40%
+        ),
+
+        linear-gradient(
+            135deg,
+            #ff8fa3,
+            #ffd1dc
+        );
+}
+
+
+/* =========================
+   9:16 PHONE SCREEN
+========================= */
+
+.phone-screen {
+
+    position: relative;
+
+    width: min(100vw, 430px);
+
+    height: min(100vh, 760px);
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            160deg,
+            rgba(255,255,255,0.20),
+            rgba(255,182,193,0.18)
+        );
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px rgba(120, 20, 50, 0.30);
+
+}
+
+
+/* =========================
+   SCREEN SYSTEM
+========================= */
+
+.screen {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: scale(0.85);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        visibility 0.8s;
+
+    z-index: 10;
+}
+
+
+.screen.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: scale(1);
+
+}
+
+
+/* =========================
+   START SCREEN
+========================= */
+
+.mini-heart {
+
+    font-size: 65px;
+
+    margin-bottom: 15px;
+
+    animation:
+        heartbeat 1.4s infinite;
+}
+
+
+h1 {
+
+    color: white;
+
+    font-size: 42px;
+
+    font-weight: 800;
+
+    text-shadow:
+        0 5px 15px rgba(120, 30, 50, 0.20);
+
+}
+
+
+h1 span {
+
+    display: inline-block;
+
+    animation:
+        heartbeat 1.2s infinite;
+
+}
+
+
+.start-screen p,
+p {
+
+    margin-top: 15px;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: 500;
+
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+
+    margin-top: 35px;
+
+    padding:
+        16px
+        34px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: white;
+
+    color: #ff4f81;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(100, 20, 50, 0.20);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+button:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 15px 35px rgba(100, 20, 50, 0.30);
+
+}
+
+
+button:active {
+
+    transform: scale(0.95);
+
+}
+
+
+/* =========================
+   BIG HEART
+========================= */
+
+.big-heart {
+
+    font-size: 120px;
+
+    filter:
+        drop-shadow(
+            0 15px 20px rgba(120, 20, 50, 0.25)
+        );
+
+    animation:
+        bigHeartbeat 1s infinite;
+}
+
+
+.love-text {
+
+    margin-top: 25px;
+
+    color: white;
+
+    font-size: 48px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 5px 15px rgba(100, 20, 50, 0.25);
+
+    animation:
+        textPop 1s ease forwards;
+}
+
+
+.sub-text {
+
+    margin-top: 15px;
+
+    font-size: 35px;
+
+    animation:
+        floatEmoji 2s infinite ease-in-out;
+}
+
+
+/* =========================
+   KUCHCHU PUCCHU
+========================= */
+
+.cute-face {
+
+    font-size: 95px;
+
+    margin-bottom: 25px;
+
+    animation:
+        cuteBounce 1.2s infinite;
+}
+
+
+.pucchu-text {
+
+    color: white;
+
+    font-size: 54px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 5px 20px rgba(100, 20, 50, 0.25);
+
+    animation:
+        textPop 0.8s ease forwards;
+}
+
+
+.pucchu-text.second {
+
+    margin-top: 5px;
+
+    font-size: 46px;
+
+}
+
+
+.hearts-line {
+
+    margin-top: 25px;
+
+    font-size: 35px;
+
+    animation:
+        floatEmoji 1.5s infinite ease-in-out;
+}
+
+
+/* =========================
+   FINAL SCREEN
+========================= */
+
+.final-hearts {
+
+    font-size: 45px;
+
+    margin-bottom: 25px;
+
+    animation:
+        floatEmoji 2s infinite;
+}
+
+
+.final-title {
+
+    color: white;
+
+    font-size: 43px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 5px 20px rgba(100, 20, 50, 0.25);
+
+    animation:
+        textPop 1s ease forwards;
+}
+
+
+.forever {
+
+    margin-top: 8px;
+
+    color: white;
+
+    font-size: 42px;
+
+    font-weight: 800;
+
+    animation:
+        textPop 1.2s ease forwards;
+}
+
+
+.final-message {
+
+    margin-top: 30px;
+
+    padding:
+        14px
+        25px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,0.25);
+
+    color: white;
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    backdrop-filter: blur(10px);
+
+}
+
+
+.final-sparkle {
+
+    margin-top: 25px;
+
+    font-size: 30px;
+
+    animation:
+        sparkle 1.5s infinite;
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.floating-heart {
+
+    position: absolute;
+
+    bottom: -60px;
+
+    font-size: 25px;
+
+    pointer-events: none;
+
+    z-index: 3;
+
+    animation:
+        floatHeart linear forwards;
+}
+
+
+@keyframes floatHeart {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg)
+            scale(0.7);
+
+        opacity: 0;
+
+    }
+
+    15% {
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-350px)
+            rotate(20deg)
+            scale(1);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(-800px)
+            rotate(-20deg)
+            scale(1.2);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================
+   SPARKLES
+========================= */
+
+.sparkle {
+
+    position: absolute;
+
+    color: white;
+
+    font-size: 18px;
+
+    pointer-events: none;
+
+    z-index: 4;
+
+    animation:
+        sparkleMove 1.5s ease-out forwards;
+}
+
+
+@keyframes sparkleMove {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            scale(0)
+            rotate(0deg);
+
+    }
+
+    40% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.5)
+            rotate(90deg);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            scale(0)
+            rotate(180deg);
+
+    }
+
+}
+
+
+/* =========================
+   HEARTBEAT
+========================= */
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.18);
+
+    }
+
+}
+
+
+@keyframes bigHeartbeat {
+
+    0%,
+    100% {
+
+        transform: scale(1);
+
+    }
+
+    30% {
+
+        transform: scale(1.18);
+
+    }
+
+    60% {
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* =========================
+   TEXT POP
+========================= */
+
+@keyframes textPop {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            scale(0.4)
+            translateY(30px);
+
+    }
+
+    70% {
+
+        transform:
+            scale(1.08)
+            translateY(-5px);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+
+    }
+
+}
+
+
+/* =========================
+   EMOJI FLOAT
+========================= */
+
+@keyframes floatEmoji {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-12px);
+
+    }
+
+}
+
+
+/* =========================
+   CUTE BOUNCE
+========================= */
+
+@keyframes cuteBounce {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+    }
+
+    25% {
+
+        transform:
+            translateY(-15px)
+            rotate(-5deg);
+
+    }
+
+    75% {
+
+        transform:
+            translateY(-8px)
+            rotate(5deg);
+
+    }
+
+}
+
+
+/* =========================
+   SPARKLE
+========================= */
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+
+        transform: scale(1);
+
+        opacity: 0.6;
+
+    }
+
+    50% {
+
+        transform: scale(1.4);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    .phone-screen {
+
+        width: 100vw;
+
+        height: 100vh;
+
+        border-radius: 0;
+
+    }
+
+    h1 {
+
+        font-size: 38px;
+
+    }
+
+    .love-text {
+
+        font-size: 40px;
+
+    }
+
+    .pucchu-text {
+
+        font-size: 45px;
+
+    }
+
+    .final-title {
+
+        font-size: 36px;
+
+    }
+
+}
